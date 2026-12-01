@@ -76,7 +76,14 @@ def inspect_wheel(artifact, cache):
                 )
             if name.endswith((".so", ".pyd", ".dylib", ".dll")):
                 native.append(name)
-        records = [name for name in names if name.endswith(".dist-info/RECORD")]
+        # Vendored distributions can contain nested .dist-info/RECORD files.
+        # Only the wheel's own top-level distribution owns its RECORD.
+        records = [
+            name
+            for name in names
+            if len(PurePosixPath(name).parts) == 2
+            and name.endswith(".dist-info/RECORD")
+        ]
         if len(records) != 1:
             raise ValueError(f"wheel RECORD missing/ambiguous: {filename}")
         record_paths = set()
@@ -182,7 +189,7 @@ def main():
     if len(osv.get("results", [])) != len(packages):
         raise ValueError("Incomplete OSV response; audit cannot pass")
     print(f"OSV queried {len(packages)} locked packages", flush=True)
-    results = []
+    results, errors = [], []
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
         futures = {
             executor.submit(review, p, args.cache): (p, osv["results"][i])
@@ -190,7 +197,24 @@ def main():
         }
         for future in concurrent.futures.as_completed(futures):
             package, result = futures[future]
-            reviewed = future.result()
+            try:
+                reviewed = future.result()
+            except (
+                ValueError,
+                OSError,
+                KeyError,
+                zipfile.BadZipFile,
+                csv.Error,
+            ) as error:
+                errors.append(
+                    {
+                        "name": package["name"],
+                        "version": package["version"],
+                        "kind": type(error).__name__,
+                        "message": str(error),
+                    }
+                )
+                continue
             reviewed["osv"] = result.get("vulns", [])
             results.append(reviewed)
             print(f"Reviewed {package['name']}=={package['version']}", flush=True)
@@ -210,9 +234,14 @@ def main():
         "sources": ["https://api.osv.dev/v1/querybatch", "https://pypi.org"],
         "packages": sorted(results, key=lambda p: p["name"]),
         "automated_findings": findings,
+        "collection_errors": errors,
         "target_code_executed": False,
         "scope": "Locked registry graph; selected pure/macOS arm64/Linux x86_64+arm64 wheels.",
-        "status": "manual_review_required" if findings else "no_automated_findings",
+        "status": "incomplete"
+        if errors
+        else "manual_review_required"
+        if findings
+        else "no_automated_findings",
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
@@ -225,7 +254,7 @@ def main():
             }
         )
     )
-    return 1 if findings else 0
+    return 1 if findings or errors else 0
 
 
 if __name__ == "__main__":
