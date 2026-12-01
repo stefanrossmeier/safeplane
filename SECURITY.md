@@ -56,3 +56,8 @@ Safeplane is provided as self-hosted software. Operators remain responsible for:
 - validating firewall, outbound network, backup, and restore policies for their environment.
 
 Do not use production credentials in public examples, tests, bug reports, or evidence bundles.
+
+## Automated daily review
+
+See [the workflow guide](docs/SECURITY_REVIEW.md) for dependency and container
+review coverage, schedule, failure handling and evidence artifacts.

@@ -1,0 +1,137 @@
+name: Dependency and container security review
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "services/**", "connectors/**", "mcp-servers/**", "deploy/**", "scripts/**", "pyproject.toml", "uv.lock", "package*.json", "requirements*.txt", "docker-compose*.yml", ".github/workflows/security.yml"]
+  pull_request:
+    paths: ["src/**", "services/**", "connectors/**", "mcp-servers/**", "deploy/**", "scripts/**", "pyproject.toml", "uv.lock", "package*.json", "requirements*.txt", "docker-compose*.yml", ".github/workflows/security.yml"]
+  schedule:
+    - cron: '51 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: security-review-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  development-dependencies:
+    name: Fresh development dependency resolution and static wheel review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: '0.12.13'
+          enable-cache: false
+      - name: Make a review-only manifest without installing target code
+        run: |
+          python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          requirements = [line.strip() for line in Path('requirements-dev.txt').read_text().splitlines()
+                          if line.strip() and not line.lstrip().startswith('#')]
+          if any(line.startswith('-') or '/' in line or '@' in line for line in requirements):
+              raise SystemExit('Only registry requirements are supported; review input explicitly')
+          root = Path('/tmp/development-security-review')
+          root.mkdir()
+          (root / 'pyproject.toml').write_text(
+              '[project]\nname="safeplane-development-security-review"\nversion="0.0.0"\n'
+              'requires-python=">=3.12"\ndependencies=' + json.dumps(requirements) + '\n')
+          PYCODE
+          uv lock --project /tmp/development-security-review
+          mkdir -p reports
+          cp /tmp/development-security-review/uv.lock reports/development-candidate.uv.lock
+          git rev-parse HEAD > reports/source-sha.txt
+      - name: Fresh advisory and static artifact review of resolved development candidate
+        run: python scripts/audit_lock.py --lock reports/development-candidate.uv.lock --cache /tmp/reviewed-wheels --output reports/dependencies.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: development-security-review-${{ github.run_id }}
+          path: reports/
+          retention-days: 30
+  containers:
+    name: Image review (${{ matrix.image }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - image: harness
+            context: services/harness
+            dockerfile: services/harness/Dockerfile
+          - image: model-gateway
+            context: services/model-gateway
+            dockerfile: services/model-gateway/Dockerfile
+          - image: web-research-gateway
+            context: services/web-research-gateway
+            dockerfile: services/web-research-gateway/Dockerfile
+          - image: web-research-agent
+            context: services/web-research-agent
+            dockerfile: services/web-research-agent/Dockerfile
+          - image: telegram
+            context: connectors/telegram
+            dockerfile: connectors/telegram/Dockerfile
+          - image: cli
+            context: .
+            dockerfile: connectors/cli/Dockerfile
+          - image: scheduler
+            context: .
+            dockerfile: services/scheduler/Dockerfile
+          - image: calendar-task
+            context: .
+            dockerfile: mcp-servers/calendar-task/Dockerfile
+          - image: notification-task
+            context: .
+            dockerfile: mcp-servers/notification-task/Dockerfile
+          - image: dev-workspace
+            context: .
+            dockerfile: mcp-servers/dev-workspace/Dockerfile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build current candidate and record inspected identity
+        env:
+          IMAGE: ${{ matrix.image }}
+          CONTEXT: ${{ matrix.context }}
+          DOCKERFILE: ${{ matrix.dockerfile }}
+        run: |
+          mkdir -p reports
+          git rev-parse HEAD > reports/source-sha.txt
+          docker build --pull --iidfile reports/image-id.txt -f "$DOCKERFILE" -t "$IMAGE:security" "$CONTEXT"
+          docker save -o /tmp/review-image.tar "$IMAGE:security"
+          sha256sum /tmp/review-image.tar > reports/image-archive.sha256
+      - name: Full image dependency and OS SBOM without Docker socket access
+        run: >-
+          docker run --rm --read-only --user "$(id -u):$(id -g)" --tmpfs /tmp:mode=1777
+          --cap-drop ALL --security-opt no-new-privileges
+          --mount type=bind,src=/tmp/review-image.tar,dst=/image.tar,readonly
+          --mount type=bind,src=${{ github.workspace }}/reports,dst=/reports
+          ghcr.io/anchore/syft:v1.57.1@sha256:03215d0e98b661d0ecbc8575dbc14d65be1743b5de5df6410aecb7e80f95b060
+          docker-archive:/image.tar -o cyclonedx-json=/reports/image-sbom.cdx.json
+      - name: Fresh image advisories (high and critical findings fail visibly)
+        run: >-
+          docker run --rm --read-only --user "$(id -u):$(id -g)" --tmpfs /tmp:mode=1777
+          --cap-drop ALL --security-opt no-new-privileges
+          --mount type=bind,src=/tmp/review-image.tar,dst=/image.tar,readonly
+          --mount type=bind,src=${{ github.workspace }}/reports,dst=/reports
+          --env GRYPE_DB_CACHE_DIR=/tmp/grype-db
+          ghcr.io/anchore/grype:v0.121.3@sha256:13113eeceab017260370cf540e1d25442c59665fd07d1b09b66d63bb0c282887
+          docker-archive:/image.tar --fail-on high -o json --file /reports/image-advisories.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: image-security-review-${{ matrix.image }}-${{ github.run_id }}
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 30
+# Candidate evidence only: never deploys, publishes or approves a release.
