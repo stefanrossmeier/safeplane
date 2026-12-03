@@ -13,16 +13,24 @@ cache, and fetch fresh advisory data on each run. Builds use isolated GitHub run
 Reports identify the inspected commit, image ID, archive hash, SBOM, scanner version
 and advisory database. Independent jobs continue collecting evidence if another fails.
 
-The container job builds the repository's current candidate, produces a CycloneDX
-SBOM and scans installed language/OS packages. High/critical advisories fail; lower
-severities remain in the artifact. There is no blanket suppression or automatic
-fix. Inspect a failure's logs and JSON, validate applicability, then update inputs
-or add a narrowly justified, expiring disposition in a separate reviewed change.
-Network, scanner or build errors also fail; they never count as a clean security review.
+The container job builds the candidate, produces a CycloneDX SBOM and records raw
+Grype JSON for nine Python service images. The scan keeps `--fail-on high`; only
+that raw-scan step continues after a non-zero threshold result so the report can
+be checked. A following checker fails closed unless every High/Critical
+component/advisory tuple is covered by a current, owner-approved assessment bound
+to the exact Grype image identity, scanner policy and recorded scan. The assessment
+expires after 30 days. A changed image identity, missing scan, stale scanner
+database, changed finding set, altered rationale or expired approval fails the job.
+There is no blanket suppression or automatic fix, and the dispositions are not a
+general clean-scan or release claim. Lower severities remain visible in the
+artifact. Network, scanner, checker or build errors fail; they never count as a
+clean security review.
 
-The matrix covers ten application images, including optional Telegram, research
-and developer services, using the same build contexts as Compose. Test fixtures
-are excluded. Safeplane has no dependency lock or immutable release manifest, so
+The reviewed matrix covers the harness, model gateway, web research agent and
+gateway, Telegram and CLI connectors, scheduler, and calendar-task and
+notification-task MCP services, using their Compose build contexts. `dev-workspace`
+is outside this nine-image disposition set. Test fixtures are excluded. Safeplane
+has no dependency lock or immutable release manifest, so
 these scans describe freshly resolved candidate images, not exact previously
 deployed/released bits. The image SBOM covers installed runtime dependencies. A separate job resolves
 `requirements-dev.txt` into a temporary review-only uv lock without installing

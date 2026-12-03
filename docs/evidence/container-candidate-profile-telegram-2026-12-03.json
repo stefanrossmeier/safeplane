@@ -1,0 +1,27 @@
+{
+  "applicability_approved": true,
+  "distro": "debian 13.8",
+  "docker_image_id": "sha256:71e37a2adb748aa0345824b722d4c4e5399739b4091219078c7e3261cf923d24",
+  "expires_at": "2027-01-02T00:00:00+00:00",
+  "image_archive_sha256": null,
+  "image_identity": {
+    "architecture": "amd64",
+    "image_id": "sha256:ea2c287cd1fae6035907ab8ff14c9b0bb31e4160603c1a84889b9b858df3104e",
+    "manifest_digest": "sha256:f9f7894bcf455f0d2b5811c301c614f96cb7e4584846453dd92fffdbd23279fe",
+    "os": "linux",
+    "runtime_identity_sha256": "69a94abcfd6ca35fdfbdb75ca332828fd4b7431786bcb9ae2195c613f51eb86b"
+  },
+  "image_name": "telegram",
+  "limitations": [
+    "Docker archive SHA-256 was not provided; it is not inferred from either image ID."
+  ],
+  "reviewed_at": "2026-12-03T00:00:00+00:00",
+  "runtime_constraints": [
+    "does not compile C code in production",
+    "does not run interactive shells in production",
+    "Debian base-image packages with no fixed version are not asserted unreachable"
+  ],
+  "schema_version": 1,
+  "service_profile": "plain-python-production-service",
+  "service_role": "Telegram connector"
+}

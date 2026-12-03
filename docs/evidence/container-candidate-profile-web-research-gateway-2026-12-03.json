@@ -1,0 +1,27 @@
+{
+  "applicability_approved": true,
+  "distro": "debian 13.8",
+  "docker_image_id": "sha256:77e08a2cb6d2587db404fbbabfc718b5f98f654208d35c5425f026254c725d3b",
+  "expires_at": "2027-01-02T00:00:00+00:00",
+  "image_archive_sha256": null,
+  "image_identity": {
+    "architecture": "amd64",
+    "image_id": "sha256:c84c9d358ba53f8b43d53c53f806dd1dabd0317c35c69d0601afccf99b2fb637",
+    "manifest_digest": "sha256:7b6a12ba364ffca362a013e9efbb527b3c1d17d818199e54ef09f3c8c68f512c",
+    "os": "linux",
+    "runtime_identity_sha256": "6a6f61fe5b7ccd14615451d39bc42427a284995ca1091ccdda2fc6e7e94a8e4a"
+  },
+  "image_name": "web-research-gateway",
+  "limitations": [
+    "Docker archive SHA-256 was not provided; it is not inferred from either image ID."
+  ],
+  "reviewed_at": "2026-12-03T00:00:00+00:00",
+  "runtime_constraints": [
+    "does not compile C code in production",
+    "does not run interactive shells in production",
+    "Debian base-image packages with no fixed version are not asserted unreachable"
+  ],
+  "schema_version": 1,
+  "service_profile": "plain-python-production-service",
+  "service_role": "web research gateway"
+}
