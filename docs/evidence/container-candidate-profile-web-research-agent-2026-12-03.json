@@ -1,0 +1,27 @@
+{
+  "applicability_approved": true,
+  "distro": "debian 13.8",
+  "docker_image_id": "sha256:a252b5edf14b5e624643017934e13c34bc87e931f521a380a2d39f2fdf05f317",
+  "expires_at": "2027-01-02T00:00:00+00:00",
+  "image_archive_sha256": null,
+  "image_identity": {
+    "architecture": "amd64",
+    "image_id": "sha256:32f241710fae35e09e507caa3c363e12310708d66bfea2324584b62fef39dc19",
+    "manifest_digest": "sha256:d0e58c39f408b26e8d264d26dcfc512489083f7422b6b1484aff324a0626b0be",
+    "os": "linux",
+    "runtime_identity_sha256": "9e5bb69a9d8389fa478018ba0f2bb0addeec0bd14cd02bbc08527ad9190a563d"
+  },
+  "image_name": "web-research-agent",
+  "limitations": [
+    "Docker archive SHA-256 was not provided; it is not inferred from either image ID."
+  ],
+  "reviewed_at": "2026-12-03T00:00:00+00:00",
+  "runtime_constraints": [
+    "does not compile C code in production",
+    "does not run interactive shells in production",
+    "Debian base-image packages with no fixed version are not asserted unreachable"
+  ],
+  "schema_version": 1,
+  "service_profile": "plain-python-production-service",
+  "service_role": "web research agent"
+}

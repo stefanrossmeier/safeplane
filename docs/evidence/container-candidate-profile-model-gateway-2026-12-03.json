@@ -1,0 +1,27 @@
+{
+  "applicability_approved": true,
+  "distro": "debian 13.8",
+  "docker_image_id": "sha256:ae1155c5be09ded79e364a995fcbc8e0c923f694d3af66340a66b17f0c429bdd",
+  "expires_at": "2027-01-02T00:00:00+00:00",
+  "image_archive_sha256": null,
+  "image_identity": {
+    "architecture": "amd64",
+    "image_id": "sha256:0974dfaac16c0538e3a38ca8590bf574778104e3753a2d144eeed0af1e2e5f03",
+    "manifest_digest": "sha256:d2c965720f5307eac0424d92000c220e7ca3429e7423e8815fbacd51e4fea0cb",
+    "os": "linux",
+    "runtime_identity_sha256": "ecb926ee55415f062bef0ef59d5f882094df98019d682b74587bbcc0eff948e7"
+  },
+  "image_name": "model-gateway",
+  "limitations": [
+    "Docker archive SHA-256 was not provided; it is not inferred from either image ID."
+  ],
+  "reviewed_at": "2026-12-03T00:00:00+00:00",
+  "runtime_constraints": [
+    "does not compile C code in production",
+    "does not run interactive shells in production",
+    "Debian base-image packages with no fixed version are not asserted unreachable"
+  ],
+  "schema_version": 1,
+  "service_profile": "plain-python-production-service",
+  "service_role": "model gateway"
+}

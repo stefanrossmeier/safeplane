@@ -1,0 +1,1441 @@
+{
+  "candidate_profile_sha256": "13ef68bdf554629e5cafbc7b1457da475eba20f65a18609fd4ac88c5289e889f",
+  "distro": {
+    "idLike": [],
+    "name": "debian",
+    "version": "13.8"
+  },
+  "docker_image_id": "sha256:ae1155c5be09ded79e364a995fcbc8e0c923f694d3af66340a66b17f0c429bdd",
+  "expires_at": "2027-01-02T00:00:00+00:00",
+  "findings": [
+    {
+      "components": [
+        {
+          "name": "libncursesw6",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "6.5+20250216-2"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2025-69720",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/ncurses-2026-12-03.md",
+      "source_assessment_sha256": "6b81c3a0b9c310bf4f96472554240380b94472b5385b2da1230a9cdbf383e4a3"
+    },
+    {
+      "components": [
+        {
+          "name": "libtinfo6",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "6.5+20250216-2"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2025-69720",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/ncurses-2026-12-03.md",
+      "source_assessment_sha256": "6b81c3a0b9c310bf4f96472554240380b94472b5385b2da1230a9cdbf383e4a3"
+    },
+    {
+      "components": [
+        {
+          "name": "ncurses-base",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "6.5+20250216-2"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2025-69720",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/ncurses-2026-12-03.md",
+      "source_assessment_sha256": "6b81c3a0b9c310bf4f96472554240380b94472b5385b2da1230a9cdbf383e4a3"
+    },
+    {
+      "components": [
+        {
+          "name": "ncurses-bin",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "6.5+20250216-2"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2025-69720",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/ncurses-2026-12-03.md",
+      "source_assessment_sha256": "6b81c3a0b9c310bf4f96472554240380b94472b5385b2da1230a9cdbf383e4a3"
+    },
+    {
+      "components": [
+        {
+          "name": "gcc-14-base",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "14.2.0-19"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-102010",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/compiler-runtime-2026-12-03.md",
+      "source_assessment_sha256": "4bcb8a5d12955c2e6109258c18369c0c7604a2e549b4a518e9419014db71a297"
+    },
+    {
+      "components": [
+        {
+          "name": "libgcc-s1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "14.2.0-19"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-102010",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/compiler-runtime-2026-12-03.md",
+      "source_assessment_sha256": "4bcb8a5d12955c2e6109258c18369c0c7604a2e549b4a518e9419014db71a297"
+    },
+    {
+      "components": [
+        {
+          "name": "libstdc++6",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "14.2.0-19"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-102010",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/compiler-runtime-2026-12-03.md",
+      "source_assessment_sha256": "4bcb8a5d12955c2e6109258c18369c0c7604a2e549b4a518e9419014db71a297"
+    },
+    {
+      "components": [
+        {
+          "name": "libssl3t64",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-107493",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-107493",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl-provider-legacy",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-107493",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "libssl3t64",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-107494",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-107494",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl-provider-legacy",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-107494",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "libssl3t64",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-107496",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-107496",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl-provider-legacy",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-107496",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "libsqlite3-0",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.46.1-7+deb13u2"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-119373",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/sqlite-2026-12-03.md",
+      "source_assessment_sha256": "e6b2f0033eb8dae50215f6c445425ba7f761ffbe486c8ec3950da8b775a05109"
+    },
+    {
+      "components": [
+        {
+          "name": "libsqlite3-0",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.46.1-7+deb13u2"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-119374",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/sqlite-2026-12-03.md",
+      "source_assessment_sha256": "e6b2f0033eb8dae50215f6c445425ba7f761ffbe486c8ec3950da8b775a05109"
+    },
+    {
+      "components": [
+        {
+          "name": "libsqlite3-0",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.46.1-7+deb13u2"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-119379",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/sqlite-2026-12-03.md",
+      "source_assessment_sha256": "e6b2f0033eb8dae50215f6c445425ba7f761ffbe486c8ec3950da8b775a05109"
+    },
+    {
+      "components": [
+        {
+          "name": "libssl3t64",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-121482",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-121482",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl-provider-legacy",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-121482",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "libssl3t64",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-124709",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-124709",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl-provider-legacy",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-124709",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "libacl1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.3.2-2+b1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-54369",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/acl-2026-12-03.md",
+      "source_assessment_sha256": "4a7c56e1d1451f30cef56496c0db6b4d5d3ad565039e851467bdb55f8db2ba5d"
+    },
+    {
+      "components": [
+        {
+          "name": "libacl1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.3.2-2+b1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-54370",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/acl-2026-12-03.md",
+      "source_assessment_sha256": "4a7c56e1d1451f30cef56496c0db6b4d5d3ad565039e851467bdb55f8db2ba5d"
+    },
+    {
+      "components": [
+        {
+          "name": "bsdutils",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "1:2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-76642",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libblkid1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-76642",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "liblastlog2-2",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-76642",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libmount1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-76642",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libsmartcols1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-76642",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libuuid1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-76642",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "login",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "1:4.16.0-2+really2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-76642",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "mount",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-76642",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "util-linux",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-76642",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "bsdutils",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "1:2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78408",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libblkid1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78408",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "liblastlog2-2",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78408",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libmount1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78408",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libsmartcols1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78408",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libuuid1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78408",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "login",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "1:4.16.0-2+really2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78408",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "mount",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78408",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "util-linux",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78408",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "bsdutils",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "1:2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78409",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libblkid1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78409",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "liblastlog2-2",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78409",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libmount1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78409",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libsmartcols1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78409",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libuuid1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78409",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "login",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "1:4.16.0-2+really2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78409",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "mount",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78409",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "util-linux",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78409",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "bsdutils",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "1:2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78410",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libblkid1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78410",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "liblastlog2-2",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78410",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libmount1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78410",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libsmartcols1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78410",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "libuuid1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78410",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "login",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "1:4.16.0-2+really2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78410",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "mount",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78410",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "util-linux",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41.5-0+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-78410",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+      "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+    },
+    {
+      "components": [
+        {
+          "name": "perl-base",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "5.40.1-6+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-82560",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/perl-2026-12-03.md",
+      "source_assessment_sha256": "798322434761a3705b773f41e70e0013a87c12512ef231d692acea9aac1c671d"
+    },
+    {
+      "components": [
+        {
+          "name": "libc-bin",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41-12+deb13u5"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-84243",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/glibc-2026-12-03.md",
+      "source_assessment_sha256": "3ca5fb731dcb26a5c0d70e8af6750ea6daa812dec1f3b5cb1c60ce7852a10291"
+    },
+    {
+      "components": [
+        {
+          "name": "libc6",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "2.41-12+deb13u5"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-84243",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/glibc-2026-12-03.md",
+      "source_assessment_sha256": "3ca5fb731dcb26a5c0d70e8af6750ea6daa812dec1f3b5cb1c60ce7852a10291"
+    },
+    {
+      "components": [
+        {
+          "name": "libssl3t64",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-84786",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-84786",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl-provider-legacy",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-84786",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "libssl3t64",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-88823",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-88823",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl-provider-legacy",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-88823",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "perl-base",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "5.40.1-6+deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-9538",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/perl-2026-12-03.md",
+      "source_assessment_sha256": "798322434761a3705b773f41e70e0013a87c12512ef231d692acea9aac1c671d"
+    },
+    {
+      "components": [
+        {
+          "name": "gcc-14-base",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "14.2.0-19"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-95619",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/compiler-runtime-2026-12-03.md",
+      "source_assessment_sha256": "4bcb8a5d12955c2e6109258c18369c0c7604a2e549b4a518e9419014db71a297"
+    },
+    {
+      "components": [
+        {
+          "name": "libgcc-s1",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "14.2.0-19"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-95619",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/compiler-runtime-2026-12-03.md",
+      "source_assessment_sha256": "4bcb8a5d12955c2e6109258c18369c0c7604a2e549b4a518e9419014db71a297"
+    },
+    {
+      "components": [
+        {
+          "name": "libstdc++6",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "14.2.0-19"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-95619",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/compiler-runtime-2026-12-03.md",
+      "source_assessment_sha256": "4bcb8a5d12955c2e6109258c18369c0c7604a2e549b4a518e9419014db71a297"
+    },
+    {
+      "components": [
+        {
+          "name": "libssl3t64",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-95691",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-95691",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl-provider-legacy",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-95691",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "libssl3t64",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-95692",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-95692",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "openssl-provider-legacy",
+          "namespace": "debian:distro:debian:13",
+          "type": "deb",
+          "version": "3.5.9-1~deb13u1"
+        }
+      ],
+      "disposition": "no_upstream_fix_accepted_restricted_profile",
+      "fix_state": "wont-fix",
+      "id": "CVE-2026-95692",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+      "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+    },
+    {
+      "components": [
+        {
+          "name": "jaraco-context",
+          "namespace": "github:language:python",
+          "type": "python",
+          "version": "5.3.0"
+        }
+      ],
+      "disposition": "not_affected_restricted_profile",
+      "fix_state": "fixed",
+      "id": "GHSA-58pv-8j8x-9vj2",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/python-packaging-2026-12-03.md",
+      "source_assessment_sha256": "bf1d869c3566f5e0dc7b45d0ce14a7182b5e1f0f4e4a60e20dacf8dd3684eeb8"
+    },
+    {
+      "components": [
+        {
+          "name": "wheel",
+          "namespace": "github:language:python",
+          "type": "python",
+          "version": "0.45.1"
+        }
+      ],
+      "disposition": "not_affected_restricted_profile",
+      "fix_state": "fixed",
+      "id": "GHSA-8rrh-rw8j-w5fx",
+      "severity": "High",
+      "source_assessment": "docs/evidence/advisories/model-gateway/python-packaging-2026-12-03.md",
+      "source_assessment_sha256": "bf1d869c3566f5e0dc7b45d0ce14a7182b5e1f0f4e4a60e20dacf8dd3684eeb8"
+    }
+  ],
+  "image_archive_sha256": null,
+  "image_config_sha256": "0974dfaac16c0538e3a38ca8590bf574778104e3753a2d144eeed0af1e2e5f03",
+  "image_identity": {
+    "architecture": "amd64",
+    "image_id": "sha256:0974dfaac16c0538e3a38ca8590bf574778104e3753a2d144eeed0af1e2e5f03",
+    "manifest_digest": "sha256:d2c965720f5307eac0424d92000c220e7ca3429e7423e8815fbacd51e4fea0cb",
+    "os": "linux",
+    "runtime_identity_sha256": "ecb926ee55415f062bef0ef59d5f882094df98019d682b74587bbcc0eff948e7"
+  },
+  "image_name": "model-gateway",
+  "release_applicability_approved": true,
+  "review_date": "2026-12-03",
+  "reviewed_at": "2026-12-03T00:00:00+00:00",
+  "reviewed_by": "Repository owner approval 2026-12-03",
+  "reviewed_components": {
+    "families": {
+      "acl": {
+        "component_cve_tuples": 2,
+        "cves": 2,
+        "source_assessment": "docs/evidence/advisories/model-gateway/acl-2026-12-03.md",
+        "source_assessment_sha256": "4a7c56e1d1451f30cef56496c0db6b4d5d3ad565039e851467bdb55f8db2ba5d"
+      },
+      "compiler-runtime": {
+        "component_cve_tuples": 6,
+        "cves": 2,
+        "source_assessment": "docs/evidence/advisories/model-gateway/compiler-runtime-2026-12-03.md",
+        "source_assessment_sha256": "4bcb8a5d12955c2e6109258c18369c0c7604a2e549b4a518e9419014db71a297"
+      },
+      "glibc": {
+        "component_cve_tuples": 2,
+        "cves": 1,
+        "source_assessment": "docs/evidence/advisories/model-gateway/glibc-2026-12-03.md",
+        "source_assessment_sha256": "3ca5fb731dcb26a5c0d70e8af6750ea6daa812dec1f3b5cb1c60ce7852a10291"
+      },
+      "ncurses": {
+        "component_cve_tuples": 4,
+        "cves": 1,
+        "source_assessment": "docs/evidence/advisories/model-gateway/ncurses-2026-12-03.md",
+        "source_assessment_sha256": "6b81c3a0b9c310bf4f96472554240380b94472b5385b2da1230a9cdbf383e4a3"
+      },
+      "openssl": {
+        "component_cve_tuples": 27,
+        "cves": 9,
+        "source_assessment": "docs/evidence/advisories/model-gateway/openssl-2026-12-03.md",
+        "source_assessment_sha256": "34619f7effdc085e54505d93cba79eb75bd54eb603c8a68c2ab4faf00c6a0377"
+      },
+      "perl": {
+        "component_cve_tuples": 2,
+        "cves": 2,
+        "source_assessment": "docs/evidence/advisories/model-gateway/perl-2026-12-03.md",
+        "source_assessment_sha256": "798322434761a3705b773f41e70e0013a87c12512ef231d692acea9aac1c671d"
+      },
+      "python-packaging": {
+        "component_cve_tuples": 2,
+        "cves": 2,
+        "source_assessment": "docs/evidence/advisories/model-gateway/python-packaging-2026-12-03.md",
+        "source_assessment_sha256": "bf1d869c3566f5e0dc7b45d0ce14a7182b5e1f0f4e4a60e20dacf8dd3684eeb8"
+      },
+      "sqlite": {
+        "component_cve_tuples": 3,
+        "cves": 3,
+        "source_assessment": "docs/evidence/advisories/model-gateway/sqlite-2026-12-03.md",
+        "source_assessment_sha256": "e6b2f0033eb8dae50215f6c445425ba7f761ffbe486c8ec3950da8b775a05109"
+      },
+      "util-linux": {
+        "component_cve_tuples": 36,
+        "cves": 4,
+        "source_assessment": "docs/evidence/advisories/model-gateway/util-linux-2026-12-03.md",
+        "source_assessment_sha256": "ecde21dbe9359a30c2f56f849693a9ee8a7eef343c1b6d4d6cf92b4ba4a43d1c"
+      }
+    },
+    "high_critical_cves": 26,
+    "high_critical_fix_states": {
+      "fixed": 2,
+      "wont-fix": 82
+    },
+    "high_critical_matches": 84,
+    "high_critical_tuples": 84
+  },
+  "scan_match_count": 242,
+  "scan_record": "docs/evidence/scans/model-gateway-2026-12-03.json",
+  "scan_sha256": "dfd9182e928868dabe89f752622c983e3259414eedc450fdc337979f873da247",
+  "scanner_policy_sha256": "e43efdc967ef749a229fb21574c143a0d6e1747b23b670f8ac2e2151d87a02d6",
+  "scanner_version": "0.121.3",
+  "schema_version": 1
+}

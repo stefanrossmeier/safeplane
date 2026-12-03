@@ -1,0 +1,27 @@
+{
+  "applicability_approved": true,
+  "distro": "debian 13.8",
+  "docker_image_id": "sha256:4cf3724e4a1fe9d0b2249be7ab4c3f6e2f70567b83533f7c937166c2d474e926",
+  "expires_at": "2027-01-02T00:00:00+00:00",
+  "image_archive_sha256": null,
+  "image_identity": {
+    "architecture": "amd64",
+    "image_id": "sha256:f5a42ab17b34ad5a7815cd9c5253ed3f0e19454e8252c26315cdf909598cd38d",
+    "manifest_digest": "sha256:db40113466bd3f0f287ca1f6b58e286368b954471959a0ffc9613aa74c0380c1",
+    "os": "linux",
+    "runtime_identity_sha256": "1452a004fc40d78f500b814ceaae83bf3bf4f05ca573e004396f6149eba0f1c0"
+  },
+  "image_name": "notification-task",
+  "limitations": [
+    "Docker archive SHA-256 was not provided; it is not inferred from either image ID."
+  ],
+  "reviewed_at": "2026-12-03T00:00:00+00:00",
+  "runtime_constraints": [
+    "does not compile C code in production",
+    "does not run interactive shells in production",
+    "Debian base-image packages with no fixed version are not asserted unreachable"
+  ],
+  "schema_version": 1,
+  "service_profile": "plain-python-production-service",
+  "service_role": "notification-task MCP server"
+}
