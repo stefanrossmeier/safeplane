@@ -1,0 +1,247 @@
+{
+  "images": {
+    "calendar-task": {
+      "applicability_approved": true,
+      "distro": "debian 13.8",
+      "docker_image_id": "sha256:4294e8c0cd3f87d2b18a36273d3f187992d31eb9792503fa1ea9ee2fff24a075",
+      "expires_at": "2027-01-02T00:00:00+00:00",
+      "image_archive_sha256": null,
+      "image_identity": {
+        "architecture": "amd64",
+        "image_id": "sha256:1c99d5c1172ebd56cfe34529abd7d4eff6cc78a640a52213c9a92f044aaccbbf",
+        "manifest_digest": "sha256:b1e9ae2d6b88ea2e315e6fcbf553bd68904034bb069f2b6b47eda0e719705fa1",
+        "os": "linux",
+        "runtime_identity_sha256": "0864ae8508be5aa8d502d04c89c33252ee892990e490f3d49befe99b42142cf4"
+      },
+      "image_name": "calendar-task",
+      "limitations": [
+        "Docker archive SHA-256 was not provided; it is not inferred from either image ID."
+      ],
+      "reviewed_at": "2026-12-03T00:00:00+00:00",
+      "runtime_constraints": [
+        "does not compile C code in production",
+        "does not run interactive shells in production",
+        "Debian base-image packages with no fixed version are not asserted unreachable"
+      ],
+      "schema_version": 1,
+      "service_profile": "plain-python-production-service",
+      "service_role": "calendar-task MCP server"
+    },
+    "cli": {
+      "applicability_approved": true,
+      "distro": "debian 13.8",
+      "docker_image_id": "sha256:98480113eb252dcb1fc73f3561740b20e47aef84012b49ce4806b5034e9de59c",
+      "expires_at": "2027-01-02T00:00:00+00:00",
+      "image_archive_sha256": null,
+      "image_identity": {
+        "architecture": "amd64",
+        "image_id": "sha256:20c9a34e9e6989c8533fe68715c1d5f981e0a15c2d18642de4009445645c1386",
+        "manifest_digest": "sha256:8f40a42f308378c6e8797064a00c08295ba451fa78a2fa74aeb5181f2b2fa7ca",
+        "os": "linux",
+        "runtime_identity_sha256": "d1b7386d3b25c85bc6effb45dea821557cbd1f7ed18ecba6285385a09089d4f3"
+      },
+      "image_name": "cli",
+      "limitations": [
+        "Docker archive SHA-256 was not provided; it is not inferred from either image ID."
+      ],
+      "reviewed_at": "2026-12-03T00:00:00+00:00",
+      "runtime_constraints": [
+        "does not compile C code in production",
+        "does not run interactive shells in production",
+        "Debian base-image packages with no fixed version are not asserted unreachable"
+      ],
+      "schema_version": 1,
+      "service_profile": "plain-python-production-service",
+      "service_role": "CLI connector"
+    },
+    "harness": {
+      "applicability_approved": true,
+      "distro": "debian 13.8",
+      "docker_image_id": "sha256:640a567234ab9d9cf0a20e9f6dbd2321d7b09136431e4064538f310b7f193274",
+      "expires_at": "2027-01-02T00:00:00+00:00",
+      "image_archive_sha256": null,
+      "image_identity": {
+        "architecture": "amd64",
+        "image_id": "sha256:9326888168df5a305ace868fbea770f1b270240cb72856f209ec4d0303d099de",
+        "manifest_digest": "sha256:6421e399fa3d8f0fd7f43f7538e32cad4448f755fc97b5d31d1e1d2383994069",
+        "os": "linux",
+        "runtime_identity_sha256": "a25096ccc752b4bb49e3f47325a0579174c9da8c37c81accc1edab45023acf10"
+      },
+      "image_name": "harness",
+      "limitations": [
+        "Docker archive SHA-256 was not provided; it is not inferred from either image ID."
+      ],
+      "reviewed_at": "2026-12-03T00:00:00+00:00",
+      "runtime_constraints": [
+        "does not compile C code in production",
+        "does not run interactive shells in production",
+        "Debian base-image packages with no fixed version are not asserted unreachable"
+      ],
+      "schema_version": 1,
+      "service_profile": "plain-python-production-service",
+      "service_role": "Safeplane harness"
+    },
+    "model-gateway": {
+      "applicability_approved": true,
+      "distro": "debian 13.8",
+      "docker_image_id": "sha256:ae1155c5be09ded79e364a995fcbc8e0c923f694d3af66340a66b17f0c429bdd",
+      "expires_at": "2027-01-02T00:00:00+00:00",
+      "image_archive_sha256": null,
+      "image_identity": {
+        "architecture": "amd64",
+        "image_id": "sha256:0974dfaac16c0538e3a38ca8590bf574778104e3753a2d144eeed0af1e2e5f03",
+        "manifest_digest": "sha256:d2c965720f5307eac0424d92000c220e7ca3429e7423e8815fbacd51e4fea0cb",
+        "os": "linux",
+        "runtime_identity_sha256": "ecb926ee55415f062bef0ef59d5f882094df98019d682b74587bbcc0eff948e7"
+      },
+      "image_name": "model-gateway",
+      "limitations": [
+        "Docker archive SHA-256 was not provided; it is not inferred from either image ID."
+      ],
+      "reviewed_at": "2026-12-03T00:00:00+00:00",
+      "runtime_constraints": [
+        "does not compile C code in production",
+        "does not run interactive shells in production",
+        "Debian base-image packages with no fixed version are not asserted unreachable"
+      ],
+      "schema_version": 1,
+      "service_profile": "plain-python-production-service",
+      "service_role": "model gateway"
+    },
+    "notification-task": {
+      "applicability_approved": true,
+      "distro": "debian 13.8",
+      "docker_image_id": "sha256:4cf3724e4a1fe9d0b2249be7ab4c3f6e2f70567b83533f7c937166c2d474e926",
+      "expires_at": "2027-01-02T00:00:00+00:00",
+      "image_archive_sha256": null,
+      "image_identity": {
+        "architecture": "amd64",
+        "image_id": "sha256:f5a42ab17b34ad5a7815cd9c5253ed3f0e19454e8252c26315cdf909598cd38d",
+        "manifest_digest": "sha256:db40113466bd3f0f287ca1f6b58e286368b954471959a0ffc9613aa74c0380c1",
+        "os": "linux",
+        "runtime_identity_sha256": "1452a004fc40d78f500b814ceaae83bf3bf4f05ca573e004396f6149eba0f1c0"
+      },
+      "image_name": "notification-task",
+      "limitations": [
+        "Docker archive SHA-256 was not provided; it is not inferred from either image ID."
+      ],
+      "reviewed_at": "2026-12-03T00:00:00+00:00",
+      "runtime_constraints": [
+        "does not compile C code in production",
+        "does not run interactive shells in production",
+        "Debian base-image packages with no fixed version are not asserted unreachable"
+      ],
+      "schema_version": 1,
+      "service_profile": "plain-python-production-service",
+      "service_role": "notification-task MCP server"
+    },
+    "scheduler": {
+      "applicability_approved": true,
+      "distro": "debian 13.8",
+      "docker_image_id": "sha256:e2c035993d67e0889043eacbe41fb99177adc8193473cd464c0fa45c23641bbd",
+      "expires_at": "2027-01-02T00:00:00+00:00",
+      "image_archive_sha256": null,
+      "image_identity": {
+        "architecture": "amd64",
+        "image_id": "sha256:3859a08fcd0433fc411ebee5398a369cc202d6167ad22361bf4613eb353d20eb",
+        "manifest_digest": "sha256:96786953dbf032bf47f6788fe9a4c3ef02053e81ff8cbb72b1c5e96372c023c0",
+        "os": "linux",
+        "runtime_identity_sha256": "5524270d8c711c23305e5404767bfba18e99f206090e11b5683b2b584257701e"
+      },
+      "image_name": "scheduler",
+      "limitations": [
+        "Docker archive SHA-256 was not provided; it is not inferred from either image ID."
+      ],
+      "reviewed_at": "2026-12-03T00:00:00+00:00",
+      "runtime_constraints": [
+        "does not compile C code in production",
+        "does not run interactive shells in production",
+        "Debian base-image packages with no fixed version are not asserted unreachable"
+      ],
+      "schema_version": 1,
+      "service_profile": "plain-python-production-service",
+      "service_role": "scheduler"
+    },
+    "telegram": {
+      "applicability_approved": true,
+      "distro": "debian 13.8",
+      "docker_image_id": "sha256:71e37a2adb748aa0345824b722d4c4e5399739b4091219078c7e3261cf923d24",
+      "expires_at": "2027-01-02T00:00:00+00:00",
+      "image_archive_sha256": null,
+      "image_identity": {
+        "architecture": "amd64",
+        "image_id": "sha256:ea2c287cd1fae6035907ab8ff14c9b0bb31e4160603c1a84889b9b858df3104e",
+        "manifest_digest": "sha256:f9f7894bcf455f0d2b5811c301c614f96cb7e4584846453dd92fffdbd23279fe",
+        "os": "linux",
+        "runtime_identity_sha256": "69a94abcfd6ca35fdfbdb75ca332828fd4b7431786bcb9ae2195c613f51eb86b"
+      },
+      "image_name": "telegram",
+      "limitations": [
+        "Docker archive SHA-256 was not provided; it is not inferred from either image ID."
+      ],
+      "reviewed_at": "2026-12-03T00:00:00+00:00",
+      "runtime_constraints": [
+        "does not compile C code in production",
+        "does not run interactive shells in production",
+        "Debian base-image packages with no fixed version are not asserted unreachable"
+      ],
+      "schema_version": 1,
+      "service_profile": "plain-python-production-service",
+      "service_role": "Telegram connector"
+    },
+    "web-research-agent": {
+      "applicability_approved": true,
+      "distro": "debian 13.8",
+      "docker_image_id": "sha256:a252b5edf14b5e624643017934e13c34bc87e931f521a380a2d39f2fdf05f317",
+      "expires_at": "2027-01-02T00:00:00+00:00",
+      "image_archive_sha256": null,
+      "image_identity": {
+        "architecture": "amd64",
+        "image_id": "sha256:32f241710fae35e09e507caa3c363e12310708d66bfea2324584b62fef39dc19",
+        "manifest_digest": "sha256:d0e58c39f408b26e8d264d26dcfc512489083f7422b6b1484aff324a0626b0be",
+        "os": "linux",
+        "runtime_identity_sha256": "9e5bb69a9d8389fa478018ba0f2bb0addeec0bd14cd02bbc08527ad9190a563d"
+      },
+      "image_name": "web-research-agent",
+      "limitations": [
+        "Docker archive SHA-256 was not provided; it is not inferred from either image ID."
+      ],
+      "reviewed_at": "2026-12-03T00:00:00+00:00",
+      "runtime_constraints": [
+        "does not compile C code in production",
+        "does not run interactive shells in production",
+        "Debian base-image packages with no fixed version are not asserted unreachable"
+      ],
+      "schema_version": 1,
+      "service_profile": "plain-python-production-service",
+      "service_role": "web research agent"
+    },
+    "web-research-gateway": {
+      "applicability_approved": true,
+      "distro": "debian 13.8",
+      "docker_image_id": "sha256:77e08a2cb6d2587db404fbbabfc718b5f98f654208d35c5425f026254c725d3b",
+      "expires_at": "2027-01-02T00:00:00+00:00",
+      "image_archive_sha256": null,
+      "image_identity": {
+        "architecture": "amd64",
+        "image_id": "sha256:c84c9d358ba53f8b43d53c53f806dd1dabd0317c35c69d0601afccf99b2fb637",
+        "manifest_digest": "sha256:7b6a12ba364ffca362a013e9efbb527b3c1d17d818199e54ef09f3c8c68f512c",
+        "os": "linux",
+        "runtime_identity_sha256": "6a6f61fe5b7ccd14615451d39bc42427a284995ca1091ccdda2fc6e7e94a8e4a"
+      },
+      "image_name": "web-research-gateway",
+      "limitations": [
+        "Docker archive SHA-256 was not provided; it is not inferred from either image ID."
+      ],
+      "reviewed_at": "2026-12-03T00:00:00+00:00",
+      "runtime_constraints": [
+        "does not compile C code in production",
+        "does not run interactive shells in production",
+        "Debian base-image packages with no fixed version are not asserted unreachable"
+      ],
+      "schema_version": 1,
+      "service_profile": "plain-python-production-service",
+      "service_role": "web research gateway"
+    }
+  }
+}

@@ -14,9 +14,9 @@ Reports identify the inspected commit, image ID, archive hash, SBOM, scanner ver
 and advisory database. Independent jobs continue collecting evidence if another fails.
 
 The container job builds the candidate, produces a CycloneDX SBOM and records raw
-Grype JSON for nine Python service images. The scan keeps `--fail-on high`; only
-that raw-scan step continues after a non-zero threshold result so the report can
-be checked. A following checker fails closed unless every High/Critical
+Grype JSON for nine Python service images. The checked-in workflow currently
+fails the raw scan on `--fail-on high`; wiring the checker as an enforcement step
+requires a separate workflow update. The checker fails closed unless every High/Critical
 component/advisory tuple is covered by a current, owner-approved assessment bound
 to the exact Grype image identity, scanner policy and recorded scan. The assessment
 expires after 30 days. A changed image identity, missing scan, stale scanner
@@ -25,6 +25,11 @@ There is no blanket suppression or automatic fix, and the dispositions are not a
 general clean-scan or release claim. Lower severities remain visible in the
 artifact. Network, scanner, checker or build errors fail; they never count as a
 clean security review.
+
+The nine recorded scans share one assessment and one candidate profile, each
+keyed by image, and one hash-pinned family rationale document under
+`docs/evidence/advisories/`. Invoke the checker with `--image` and the
+consolidated assessment and profile; missing or unknown image entries fail closed.
 
 The reviewed matrix covers the harness, model gateway, web research agent and
 gateway, Telegram and CLI connectors, scheduler, and calendar-task and

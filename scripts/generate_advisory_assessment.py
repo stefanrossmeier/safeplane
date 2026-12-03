@@ -5,7 +5,6 @@ import argparse
 import base64
 import hashlib
 import json
-import shutil
 from collections import defaultdict
 from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
@@ -26,6 +25,18 @@ SERVICE_ROLES = {
     "calendar-task": "calendar-task MCP server",
     "notification-task": "notification-task MCP server",
     "web-research-gateway": "web research gateway",
+}
+# Recorded Docker IDs are independent of Grype's image IDs and cannot be inferred.
+DOCKER_IMAGE_IDS = {
+    "calendar-task": "4294e8c0cd3f87d2b18a36273d3f187992d31eb9792503fa1ea9ee2fff24a075",
+    "cli": "98480113eb252dcb1fc73f3561740b20e47aef84012b49ce4806b5034e9de59c",
+    "harness": "640a567234ab9d9cf0a20e9f6dbd2321d7b09136431e4064538f310b7f193274",
+    "model-gateway": "ae1155c5be09ded79e364a995fcbc8e0c923f694d3af66340a66b17f0c429bdd",
+    "notification-task": "4cf3724e4a1fe9d0b2249be7ab4c3f6e2f70567b83533f7c937166c2d474e926",
+    "scheduler": "e2c035993d67e0889043eacbe41fb99177adc8193473cd464c0fa45c23641bbd",
+    "telegram": "71e37a2adb748aa0345824b722d4c4e5399739b4091219078c7e3261cf923d24",
+    "web-research-agent": "a252b5edf14b5e624643017934e13c34bc87e931f521a380a2d39f2fdf05f317",
+    "web-research-gateway": "77e08a2cb6d2587db404fbbabfc718b5f98f654208d35c5425f026254c725d3b",
 }
 UTIL_LINUX_PACKAGES = {
     "bsdutils",
@@ -105,11 +116,11 @@ def rationale(image_name, family_name, records, review_day, expires_text):
     for record in records:
         cves[record["vulnerability"]["id"]].append(record)
     lines = [
-        f"# {image_name} / {family_name} image-advisory assessment — {review_day}",
+        f"### {image_name}",
         "",
         f"Reviewed {review_day}; assessment expires {expires_text}.",
         "",
-        "## Candidate and applicability",
+        "#### Candidate and applicability",
         "",
         f"This is the {SERVICE_ROLES[image_name]}: a plain Python service built on a "
         "digest-pinned `python:3.11-slim` or `python:3.12-slim` base with an APT "
@@ -144,7 +155,7 @@ def rationale(image_name, family_name, records, review_day, expires_text):
         )
     lines.extend(
         [
-            "## Reviewed findings",
+            "#### Reviewed findings",
             "",
             "| Advisory | Severity | Grype fix state | Components | Disposition |",
             "| --- | --- | --- | --- | --- |",
@@ -171,7 +182,7 @@ def rationale(image_name, family_name, records, review_day, expires_text):
     lines.extend(
         [
             "",
-            "## Approval",
+            "#### Approval",
             "",
             "Repository owner approval: 2026-12-03. This assessment applies only to "
             "the exact Grype image identity and restricted production profile recorded "
@@ -182,13 +193,15 @@ def rationale(image_name, family_name, records, review_day, expires_text):
     return "\n".join(lines).encode()
 
 
-def generate(
+def generate_one(
     report_path,
     *,
     image_name,
     grype_image_id,
     docker_image_id,
     review_date,
+    rationale_path,
+    rationale_hash,
     output_root=ROOT,
     archive_sha256=None,
 ):
@@ -236,35 +249,23 @@ def generate(
     expires_text = expires_at.isoformat()
     evidence = output_root / "docs/evidence"
     scan_record = evidence / "scans" / f"{image_name}-{review_day.isoformat()}.json"
-    scan_record.parent.mkdir(parents=True, exist_ok=True)
-    with report_path.open("rb") as source, scan_record.open("wb") as target:
-        shutil.copyfileobj(source, target, length=1024 * 1024)
+    if report_path.resolve() != scan_record.resolve():
+        raise ValueError("report must be the recorded scan")
     scan_hash = file_digest(scan_record)
 
     grouped = defaultdict(list)
     for key in sorted(by_tuple):
         grouped[family(by_tuple[key]["artifact"])].append(by_tuple[key])
 
-    advisories = evidence / "advisories" / image_name
-    advisories.mkdir(parents=True, exist_ok=True)
     findings = []
-    family_paths = {}
-    family_hashes = {}
     family_stats = {}
     for family_name in sorted(grouped):
         family_matches = grouped[family_name]
-        doc_path = advisories / f"{family_name}-{review_day.isoformat()}.md"
-        doc_raw = rationale(image_name, family_name, family_matches, review_day.isoformat(), expires_text)
-        doc_path.write_bytes(doc_raw)
-        relative = f"docs/evidence/advisories/{image_name}/{doc_path.name}"
-        digest = hashlib.sha256(doc_raw).hexdigest()
-        family_paths[family_name] = relative
-        family_hashes[family_name] = digest
         family_stats[family_name] = {
             "component_cve_tuples": len(family_matches),
             "cves": len({row["vulnerability"]["id"] for row in family_matches}),
-            "source_assessment": relative,
-            "source_assessment_sha256": digest,
+            "source_assessment": rationale_path,
+            "source_assessment_sha256": rationale_hash,
         }
         for match in family_matches:
             vulnerability = match["vulnerability"]
@@ -274,8 +275,8 @@ def generate(
                     "severity": vulnerability["severity"],
                     "fix_state": vulnerability.get("fix", {}).get("state", ""),
                     "disposition": disposition(match),
-                    "source_assessment": relative,
-                    "source_assessment_sha256": digest,
+                    "source_assessment": rationale_path,
+                    "source_assessment_sha256": rationale_hash,
                     "components": [component(match)],
                 }
             )
@@ -304,13 +305,6 @@ def generate(
             else []
         ),
     }
-    profile_path = evidence / f"container-candidate-profile-{image_name}-{review_day.isoformat()}.json"
-    profile_path.write_text(
-        json.dumps(profile, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-    profile_hash = file_digest(profile_path)
-
     fix_states = defaultdict(int)
     for match in matches:
         fix_states[match["vulnerability"].get("fix", {}).get("state", "") or "unknown"] += 1
@@ -332,7 +326,6 @@ def generate(
         "docker_image_id": docker_image_id,
         "image_archive_sha256": archive_sha256,
         "image_config_sha256": hashlib.sha256(config_bytes).hexdigest(),
-        "candidate_profile_sha256": profile_hash,
         "reviewed_components": {
             "high_critical_matches": len(matches),
             "high_critical_tuples": len(by_tuple),
@@ -351,42 +344,72 @@ def generate(
             ),
         ),
     }
-    assessment_path = evidence / f"container-advisory-assessment-{image_name}-{review_day.isoformat()}.json"
-    assessment_path.write_text(
-        json.dumps(assessment, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-    print(
-        json.dumps(
-            {
-                "image": image_name,
-                "assessment": str(assessment_path.relative_to(output_root)),
-                "profile": str(profile_path.relative_to(output_root)),
-                "scan": str(scan_record.relative_to(output_root)),
-                "scan_sha256": scan_hash,
-                **assessment["reviewed_components"],
-            },
-            sort_keys=True,
+    return assessment, profile
+
+
+def generate(review_date, output_root=ROOT):
+    if review_date != "2026-12-03":
+        raise ValueError("the recorded owner approval and Docker IDs apply only to 2026-12-03")
+    review_day = date.fromisoformat(review_date)
+    expires_text = (datetime.combine(review_day, time.min, UTC) + timedelta(days=30)).isoformat()
+    evidence = output_root.resolve() / "docs/evidence"
+    grouped = defaultdict(lambda: defaultdict(list))
+    for image_name in sorted(SERVICE_ROLES):
+        scan = json.loads((evidence / "scans" / f"{image_name}-{review_date}.json").read_text())
+        unique = {}
+        for match in scan["matches"]:
+            if match["vulnerability"].get("severity") in {"High", "Critical"}:
+                key = (
+                    match["vulnerability"]["namespace"], match["artifact"]["type"],
+                    match["artifact"]["name"], match["artifact"]["version"],
+                    match["vulnerability"]["id"],
+                )
+                unique[key] = match
+        for key in sorted(unique):
+            match = unique[key]
+            grouped[family(match["artifact"])][image_name].append(match)
+    relative = f"docs/evidence/advisories/image-advisory-rationale-{review_date}.md"
+    doc = [f"# Image advisory rationale — {review_date}", ""]
+    for family_name in sorted(grouped):
+        doc.extend([f"## {family_name}", ""])
+        for image_name in sorted(grouped[family_name]):
+            doc.append(rationale(image_name, family_name, grouped[family_name][image_name],
+                                 review_date, expires_text).decode())
+    raw = "\n".join(doc).encode()
+    doc_path = output_root / relative
+    doc_path.parent.mkdir(parents=True, exist_ok=True)
+    doc_path.write_bytes(raw)
+    digest = hashlib.sha256(raw).hexdigest()
+    assessments, profiles = {}, {}
+    for image_name in sorted(SERVICE_ROLES):
+        scan_path = evidence / "scans" / f"{image_name}-{review_date}.json"
+        data = json.loads(scan_path.read_text())
+        assessment, profile = generate_one(
+            scan_path, image_name=image_name,
+            grype_image_id=data["source"]["target"]["imageID"],
+            docker_image_id="sha256:" + DOCKER_IMAGE_IDS[image_name],
+            review_date=review_date, output_root=output_root,
+            rationale_path=relative, rationale_hash=digest,
         )
-    )
+        assessments[image_name], profiles[image_name] = assessment, profile
+    profile_path = evidence / f"container-candidate-profile-{review_date}.json"
+    profile_path.write_text(json.dumps({"images": profiles}, indent=2, sort_keys=True,
+                                       ensure_ascii=False) + "\n", encoding="utf-8")
+    profile_hash = file_digest(profile_path)
+    for assessment in assessments.values():
+        assessment["candidate_profile_sha256"] = profile_hash
+    assessment_path = evidence / f"container-advisory-assessment-{review_date}.json"
+    assessment_path.write_text(json.dumps({"images": assessments}, indent=2, sort_keys=True,
+                                          ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Generated {assessment_path}, {profile_path}, {doc_path}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("report", type=Path)
-    parser.add_argument("--image", required=True)
-    parser.add_argument("--grype-image-id", required=True)
-    parser.add_argument("--docker-image-id", required=True)
-    parser.add_argument("--archive-sha256")
     parser.add_argument("--review-date", required=True, help="Explicit review date (YYYY-MM-DD)")
     parser.add_argument("--output-root", type=Path, default=ROOT)
     args = parser.parse_args()
     generate(
-        args.report,
-        image_name=args.image,
-        grype_image_id=args.grype_image_id,
-        docker_image_id=args.docker_image_id,
         review_date=args.review_date,
         output_root=args.output_root,
-        archive_sha256=args.archive_sha256,
     )

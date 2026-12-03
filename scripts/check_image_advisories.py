@@ -387,8 +387,14 @@ def check(
             print(json.dumps({"high_critical_matches": 0, "dispositioned_tuples": 0}))
             return
 
-        reviewed = read_json(assessment)
-        expected_profile = read_json(profile)
+        if not image_name:
+            reject("requested image is required")
+        assessments = read_json(assessment)
+        profiles = read_json(profile)
+        if image_name not in assessments["images"] or image_name not in profiles["images"]:
+            reject("requested image missing from assessment or profile")
+        reviewed = assessments["images"][image_name]
+        expected_profile = profiles["images"][image_name]
         if (
             expected_profile.get("schema_version") != 1
             or expected_profile.get("image_name") != reviewed.get("image_name")
@@ -402,7 +408,7 @@ def check(
             or reviewed.get("candidate_profile_sha256") != file_digest(profile)
         ):
             reject("candidate profile does not match the reviewed assessment")
-        if image_name is not None and reviewed.get("image_name") != image_name:
+        if reviewed.get("image_name") != image_name:
             reject("assessment does not match requested image")
         if expected_profile.get("image_identity") != identity:
             reject("scan image identity differs from approved profile")
@@ -421,6 +427,11 @@ def check(
             scan_record
         ) != reviewed.get("scan_sha256"):
             reject("recorded scan path or hash mismatch")
+        recorded_scan = read_json(scan_record, limit=256 * 1024 * 1024)
+        if not isinstance(recorded_scan.get("matches"), list) or len(
+            recorded_scan["matches"]
+        ) != reviewed.get("scan_match_count"):
+            reject("recorded scan match count mismatch")
         high_critical, dispositions = validate_dispositions(
             data, reviewed, root=root, now=now, supplement=supplement
         )
