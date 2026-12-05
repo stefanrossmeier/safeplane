@@ -49,11 +49,11 @@ jobs:
           cp /tmp/development-security-review/uv.lock reports/development-candidate.uv.lock
           git rev-parse HEAD > reports/source-sha.txt
       - name: Fresh advisory and static artifact review of resolved development candidate
-        run: python scripts/audit_lock.py --lock reports/development-candidate.uv.lock --cache /tmp/reviewed-wheels --output reports/dependencies.json
+        run: python scripts/audit_lock.py --lock reports/development-candidate.uv.lock --cache /tmp/reviewed-wheels --output reports/dependencies.json --advisory-threshold high
       - name: Verify scan-policy and wheel-integrity regressions with reviewed test dependencies
         run: >-
           uv run --frozen --project /tmp/development-security-review pytest -q
-          tests/test_container_scan.py tests/test_security_audit.py tests/test_scanner_resources.py
+          tests/test_container_scan.py tests/test_security_audit.py tests/test_scanner_resources.py tests/test_advisory_threshold.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

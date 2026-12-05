@@ -14,6 +14,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import sys
 import tomllib
 import urllib.error
@@ -104,13 +105,13 @@ def inspect_wheel(artifact, cache):
                     raise ValueError(f"RECORD size mismatch: {filename}/{name}")
         if any(name not in record_paths for name in names if not name.endswith("/")):
             raise ValueError(f"unrecorded wheel member: {filename}")
-    return {
-        "filename": filename,
-        "sha256": expected,
-        "record_verified": True,
-        "install_hooks": hooks,
-        "native_binaries": native,
-    }
+    return dict(
+        filename=filename,
+        sha256=expected,
+        record_verified=True,
+        install_hooks=hooks,
+        native_binaries=native,
+    )
 
 
 def review(package, cache):
@@ -155,14 +156,52 @@ def review(package, cache):
             hook["reviewed_dev_only"] = (
                 REVIEWED_DEV_HOOKS.get((name, version, hook["path"])) == hook["sha256"]
             )
+    return dict(
+        name=name,
+        version=version,
+        pypi_vulnerabilities=vulnerabilities,
+        known_compromised=(name, version) in DENY,
+        wheels=wheels,
+        limitations="Static integrity/hook review; native binary behavior is not certified.",
+    )
+
+
+def advisory_ids(package):
+    return {entry["id"] for entry in package["osv"] + package["pypi_vulnerabilities"]}
+
+
+def advisory_record(identifier):
+    data = fetch_json("https://api.osv.dev/v1/vulns/" + identifier)
+    if data.get("id") != identifier:
+        raise ValueError("advisory identity mismatch")
+    severity = data.get("database_specific", {}).get("severity", "UNKNOWN").upper()
+    if severity not in {"LOW", "MODERATE", "MEDIUM", "HIGH", "CRITICAL"}:
+        severity = "UNKNOWN"
     return {
-        "name": name,
-        "version": version,
-        "pypi_vulnerabilities": vulnerabilities,
-        "known_compromised": (name, version) in DENY,
-        "wheels": wheels,
-        "limitations": "Static integrity/hook review; native binary behavior is not certified.",
+        "id": identifier,
+        "severity": severity,
+        "modified": data.get("modified"),
+        "source": "https://api.osv.dev/v1/vulns/" + identifier,
     }
+
+
+def package_blocks(package, advisories, threshold):
+    if threshold not in {"any", "high"}:
+        raise ValueError("unknown advisory threshold")
+    return (
+        package["known_compromised"]
+        or any(
+            not hook.get("reviewed_install_hook", hook.get("reviewed_dev_only", False))
+            for wheel in package["wheels"]
+            for hook in wheel["install_hooks"]
+        )
+        or any(
+            threshold == "any"
+            or advisories.get(identifier, {}).get("severity", "UNKNOWN")
+            in {"HIGH", "CRITICAL", "UNKNOWN"}
+            for identifier in advisory_ids(package)
+        )
+    )
 
 
 def main():
@@ -170,6 +209,7 @@ def main():
     parser.add_argument("--lock", type=Path, default=Path("uv.lock"))
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--advisory-threshold", choices=["any", "high"], default="any")
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
     raw = args.lock.read_bytes()
@@ -218,31 +258,56 @@ def main():
             reviewed["osv"] = result.get("vulns", [])
             results.append(reviewed)
             print(f"Reviewed {package['name']}=={package['version']}", flush=True)
-    findings = [
-        p
-        for p in results
-        if p["known_compromised"]
-        or p["osv"]
-        or p["pypi_vulnerabilities"]
-        or any(
-            not h["reviewed_dev_only"] for w in p["wheels"] for h in w["install_hooks"]
+    advisories = {}
+    if args.advisory_threshold == "high":
+        identifiers = sorted(
+            {identifier for package in results for identifier in advisory_ids(package)}
         )
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+            futures = {
+                executor.submit(advisory_record, identifier): identifier
+                for identifier in identifiers
+            }
+            for future in concurrent.futures.as_completed(futures):
+                identifier = futures[future]
+                try:
+                    advisories[identifier] = future.result()
+                except (ValueError, OSError, KeyError) as error:
+                    errors.append(
+                        {
+                            "advisory": identifier,
+                            "kind": type(error).__name__,
+                            "message": str(error),
+                        }
+                    )
+    findings = [
+        p for p in results if package_blocks(p, advisories, args.advisory_threshold)
     ]
-    report = {
-        "reviewed_at": datetime.now(UTC).isoformat(),
-        "lock_sha256": hashlib.sha256(raw).hexdigest(),
-        "sources": ["https://api.osv.dev/v1/querybatch", "https://pypi.org"],
-        "packages": sorted(results, key=lambda p: p["name"]),
-        "automated_findings": findings,
-        "collection_errors": errors,
-        "target_code_executed": False,
-        "scope": "Locked registry graph; selected pure/macOS arm64/Linux x86_64+arm64 wheels.",
-        "status": "incomplete"
+    nonblocking = [
+        record
+        for record in advisories.values()
+        if record["severity"] in {"LOW", "MODERATE", "MEDIUM"}
+    ]
+    report = dict(
+        reviewed_at=datetime.now(UTC).isoformat(),
+        lock_sha256=hashlib.sha256(raw).hexdigest(),
+        sources=["https://api.osv.dev/v1/querybatch", "https://pypi.org"],
+        packages=sorted(results, key=lambda p: p["name"]),
+        automated_findings=findings,
+        advisory_threshold=args.advisory_threshold,
+        advisory_severities=sorted(advisories.values(), key=lambda row: row["id"]),
+        nonblocking_advisories=sorted(nonblocking, key=lambda row: row["id"]),
+        collection_errors=errors,
+        target_code_executed=False,
+        scope="Locked registry graph; selected pure/macOS arm64/Linux x86_64+arm64 wheels.",
+        status="incomplete"
         if errors
         else "manual_review_required"
         if findings
+        else "no_policy_blockers"
+        if args.advisory_threshold == "high"
         else "no_automated_findings",
-    }
+    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
     print(
@@ -254,6 +319,16 @@ def main():
             }
         )
     )
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with Path(summary).open("a") as stream:
+            stream.write(
+                f"### Python dependency review ({args.advisory_threshold} threshold)\n\n"
+                f"Blocking packages: **{len(findings)}**; collection errors: **{len(errors)}**; "
+                f"retained lower-severity advisories: **{len(nonblocking)}**. "
+                "Unknown severity, compromised versions and unreviewed hooks still block. "
+                "Full advisory and artifact evidence is retained in dependencies.json.\n"
+            )
     return 1 if findings or errors else 0
 
 

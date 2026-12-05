@@ -61,3 +61,10 @@ Do not run full-image security scans on a production host. Use the isolated CI
 runners and deploy their validated inputs. In particular, never put large image
 extraction/database scratch in unrestricted tmpfs: it consumes host RAM and can
 trigger global OOM kills. Container limits are required even for one-off scans.
+
+The Python advisory job explicitly uses the same High/Critical threshold.
+It resolves OSV/PyPI IDs against current primary OSV severity metadata. Missing or
+unknown severity and collection errors fail closed. Lower findings stay in the
+report and summary; compromised packages, wheel integrity failures and unreviewed
+install hooks always block. The standalone audit defaults to the stricter `any`
+threshold unless explicitly changed.
