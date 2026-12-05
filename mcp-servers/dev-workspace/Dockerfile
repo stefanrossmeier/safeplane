@@ -23,6 +23,10 @@ RUN pip install --no-cache-dir -e /app \
     && mkdir -p /run/safeplane-dev-check \
     && chown 10001:10001 /run/safeplane-dev-check
 
+# Installers and their vendored libraries are not needed by these services.
+RUN python -m pip uninstall -y pip setuptools wheel \
+    && rm -rf /usr/local/lib/python*/ensurepip /root/.cache
+
 USER 10001:10001
 
 CMD ["uvicorn", "dev_workspace_mcp.main:app", "--host", "0.0.0.0", "--port", "8080"]

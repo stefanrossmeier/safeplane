@@ -20,6 +20,10 @@ RUN pip install --no-cache-dir . \
     && addgroup --system --gid "${SAFEPLANE_GID}" safeplane \
     && adduser --system --uid "${SAFEPLANE_UID}" --ingroup safeplane --home /nonexistent --no-create-home safeplane
 
+# Installers and their vendored libraries are not needed by these services.
+RUN python -m pip uninstall -y pip setuptools wheel \
+    && rm -rf /usr/local/lib/python*/ensurepip /root/.cache
+
 USER ${SAFEPLANE_UID}:${SAFEPLANE_GID}
 
 CMD ["safeplane-scheduler"]

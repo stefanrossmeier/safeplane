@@ -25,6 +25,10 @@ RUN pip install --no-cache-dir . \
 ENV PYTHONPATH=/app/src \
     HOME=/tmp/safeplane-home
 
+# Installers and their vendored libraries are not needed by these services.
+RUN python -m pip uninstall -y pip setuptools wheel \
+    && rm -rf /usr/local/lib/python*/ensurepip /root/.cache
+
 USER ${SAFEPLANE_UID}:${SAFEPLANE_GID}
 
 EXPOSE 8080

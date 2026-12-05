@@ -1,51 +1,50 @@
 # Daily security review
 
 [Dependency and container security review](../.github/workflows/security.yml) runs
-on changes to security-relevant inputs, pull requests, manual dispatch, and every
-day at 06:51 UTC (07:51 CET / 08:51 CEST). GitHub schedules can be delayed.
-It requires no provider, deployment or application secrets and makes no LLM calls.
+on security input changes, pull requests, manual dispatch and daily at 06:51 UTC.
+GitHub schedules can be delayed. No deployment secrets, model calls or Telegram
+sends are needed.
 
-The workflow adapts llm-gateway's static dependency and container review to this
-repository. Actions and Syft/Grype scanner images are pinned to immutable identities.
-Scanner containers receive a read-only saved image archive, not the Docker socket.
-They drop capabilities, run as the runner UID, use a read-only root and temporary
-cache, and fetch fresh advisory data on each run. Builds use isolated GitHub runners.
-Reports identify the inspected commit, image ID, archive hash, SBOM, scanner version
-and advisory database. Independent jobs continue collecting evidence if another fails.
+## Policy
 
-The container job builds the candidate, produces a CycloneDX SBOM and records raw
-Grype JSON for nine Python service images. The scan keeps `--fail-on high`; only
-that raw-scan step continues after a non-zero threshold result so the report can
-be checked. A following checker fails closed unless every High/Critical
-component/advisory tuple is covered by a current, owner-approved assessment bound
-to the exact Grype image identity, scanner policy and recorded scan. The assessment
-expires after 30 days. A changed image identity, missing scan, stale scanner
-database, changed finding set, altered rationale or expired approval fails the job.
-There is no blanket suppression or automatic fix, and the dispositions are not a
-general clean-scan or release claim. Lower severities remain visible in the
-artifact. Network, scanner, checker or build errors fail; they never count as a
-clean security review.
+The image gate blocks **fixable High/Critical** findings. It also blocks High/Critical
+findings with an unknown fix state, an inconsistent fixed-version list, invalid
+scan identity, stale/invalid advisory databases, filtered reports or scanner errors.
+A new upstream fix therefore turns a previously unfixed finding into a blocker.
 
-The reviewed matrix covers the harness, model gateway, web research agent and
-gateway, Telegram and CLI connectors, scheduler, and calendar-task and
-notification-task MCP services, using their Compose build contexts. `dev-workspace`
-is outside this nine-image disposition set. Test fixtures are excluded. Safeplane
-has no dependency lock or immutable release manifest, so
-these scans describe freshly resolved candidate images, not exact previously
-deployed/released bits. The image SBOM covers installed runtime dependencies. A separate job resolves
-`requirements-dev.txt` into a temporary review-only uv lock without installing
-target code, then runs the gateway's OSV/PyPI and static wheel integrity/hook audit.
-It retains the generated lock as evidence of that day's resolution, not an
-existing deployed environment. Advisories or unreviewed hooks fail the job. The
-copied audit retains its [MIT notice](security-review-third-party-MIT.txt). Runtime
-wheel-install-hook analysis is outside the image scanner's scope. Commit locks
-before claiming reproducible dependency review.
+High/Critical findings marked `not-fixed` or `wont-fix` with no fixed version remain
+**unresolved**. They are counted in the Actions summary and retained in full in
+`image-advisories.json` and `image-policy.json`. Passing this policy does not declare
+them harmless, approve deployment/release, or assert a clean image. Lower severities
+also remain in the raw report. This policy was selected by the repository operator
+on 2026-12-05; it replaces the previous all-findings threshold and unused broad
+"restricted profile" disposition records. The prior records remain in Git history.
 
-Download reports from the Actions run's artifacts (30-day retention). Public
-repository Actions logs/artifacts are public; keep private operational evidence
-and credentials out of build inputs and reports. These are separate from the
-Samson nightly agent reviews and their private review-results repository.
+## Collection and enforcement
 
-Unlike llm-gateway, this repository has no matching trusted immutable release
-manifest/disposition system. The workflow does not copy gateway release IDs,
-asset hashes, private profiles or claim release approval.
+Builds record the source revision, image ID and archive hash. Pinned Syft produces
+a full SBOM. Pinned Grype scans an image archive with fresh advisory data and no
+project ignore rules, VEX or severity/fix filtering. Scanner containers run without
+the Docker socket, with a read-only root, dropped capabilities, temporary cache
+and the runner UID. Grype's default indirect kernel-header exclusions are retained
+and validated; they are not project-specific advisory waivers.
+
+The raw scanner must succeed. A separate `scripts/check_container_scan.py` step
+validates its identity, freshness and image ID, enforces policy and writes the
+summary. Independent jobs continue collecting evidence when another job fails.
+Reports are Actions artifacts retained for 30 days; scanner/build/network errors
+never count as a successful review. Keep private runtime evidence and credentials
+out of public build inputs and artifacts.
+
+## Safeplane inputs
+
+The matrix builds all ten production Python service Dockerfiles, including
+`dev-workspace`. Development requirements are resolved into a temporary uv lock
+before OSV/PyPI and static wheel integrity/hook inspection. This records a fresh
+candidate resolution; Safeplane has no committed runtime lock or immutable release
+manifest and does not claim reproducible previously deployed bits.
+
+APT security updates remain enabled. After installing each service, its image
+removes pip, setuptools, wheel and ensurepip: these installers and their vulnerable
+vendored libraries are not used by the running services. Installed service code
+remains present. Runtime behavior is verified by service tests and health checks.
