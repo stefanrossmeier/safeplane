@@ -53,7 +53,7 @@ jobs:
       - name: Verify scan-policy and wheel-integrity regressions with reviewed test dependencies
         run: >-
           uv run --frozen --project /tmp/development-security-review pytest -q
-          tests/test_container_scan.py tests/test_security_audit.py
+          tests/test_container_scan.py tests/test_security_audit.py tests/test_scanner_resources.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -117,21 +117,12 @@ jobs:
           sha256sum /tmp/review-image.tar > reports/image-archive.sha256
       - name: Full image dependency and OS SBOM without Docker socket access
         run: >-
-          docker run --rm --read-only --user "$(id -u):$(id -g)" --tmpfs /tmp:mode=1777
-          --cap-drop ALL --security-opt no-new-privileges
-          --mount type=bind,src=/tmp/review-image.tar,dst=/image.tar,readonly
-          --mount type=bind,src=${{ github.workspace }}/reports,dst=/reports
-          ghcr.io/anchore/syft:v1.57.1@sha256:03215d0e98b661d0ecbc8575dbc14d65be1743b5de5df6410aecb7e80f95b060
-          docker-archive:/image.tar -o cyclonedx-json=/reports/image-sbom.cdx.json
+          python3 scripts/run_image_scanner.py /tmp/review-image.tar
+          --reports reports --scanner syft --output image-sbom.cdx.json
       - name: Collect fresh unfiltered image advisories
         run: >-
-          docker run --rm --read-only --user "$(id -u):$(id -g)" --tmpfs /tmp:mode=1777
-          --cap-drop ALL --security-opt no-new-privileges
-          --mount type=bind,src=/tmp/review-image.tar,dst=/image.tar,readonly
-          --mount type=bind,src=${{ github.workspace }}/reports,dst=/reports
-          --env GRYPE_DB_CACHE_DIR=/tmp/grype-db
-          ghcr.io/anchore/grype:v0.121.3@sha256:13113eeceab017260370cf540e1d25442c59665fd07d1b09b66d63bb0c282887
-          docker-archive:/image.tar -o json --file /reports/image-advisories.json
+          python3 scripts/run_image_scanner.py /tmp/review-image.tar
+          --reports reports --scanner grype --output image-advisories.json
       - name: Enforce image security policy and summarize unresolved findings
         run: >-
           python3 scripts/check_container_scan.py reports/image-advisories.json

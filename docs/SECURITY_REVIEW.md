@@ -48,3 +48,16 @@ APT security updates remain enabled. After installing each service, its image
 removes pip, setuptools, wheel and ensurepip: these installers and their vulnerable
 vendored libraries are not used by the running services. Installed service code
 remains present. Runtime behavior is verified by service tests and health checks.
+
+## Scanner resource isolation
+
+Scanner extraction and advisory databases use a private, disk-backed temporary
+directory under `RUNNER_TEMP` (or `/var/tmp`), removed after each invocation.
+Each scanner is limited to 2 GiB memory, no additional swap, one CPU and 256 PIDs.
+The root remains read-only and the Docker socket is never mounted. Resource-limit
+or scanner failures fail the job; they never become a clean result.
+
+Do not run full-image security scans on a production host. Use the isolated CI
+runners and deploy their validated inputs. In particular, never put large image
+extraction/database scratch in unrestricted tmpfs: it consumes host RAM and can
+trigger global OOM kills. Container limits are required even for one-off scans.
