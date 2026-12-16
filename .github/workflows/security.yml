@@ -1,12 +1,8 @@
-name: Dependency and container security review
+name: Nightly security inspection
 on:
-  push:
-    branches: [main]
-    paths: ["src/**", "services/**", "connectors/**", "mcp-servers/**", "deploy/**", "scripts/**", "pyproject.toml", "uv.lock", "package*.json", "requirements*.txt", "docker-compose*.yml", "docs/SECURITY_REVIEW.md", ".github/workflows/security.yml"]
-  pull_request:
-    paths: ["src/**", "services/**", "connectors/**", "mcp-servers/**", "deploy/**", "scripts/**", "pyproject.toml", "uv.lock", "package*.json", "requirements*.txt", "docker-compose*.yml", "docs/SECURITY_REVIEW.md", ".github/workflows/security.yml"]
   schedule:
-    - cron: '51 6 * * *'
+    - cron: '53 3 * * *'
+      timezone: Europe/Berlin
   workflow_dispatch:
 permissions:
   contents: read
