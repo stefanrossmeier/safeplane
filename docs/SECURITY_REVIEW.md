@@ -1,9 +1,14 @@
-# Daily security review
+# Nightly security inspection
 
-[Dependency and container security review](../.github/workflows/security.yml) runs
-on security input changes, pull requests, manual dispatch and daily at 06:51 UTC.
-GitHub schedules can be delayed. No deployment secrets, model calls or Telegram
+[Security inspection](../.github/workflows/security.yml) has one automatic run
+every night at **03:53 Europe/Berlin**, with timezone-aware scheduling.
+Manual dispatch is available for operator retries. Pushes and pull requests do
+not start extra full inspections; regular CI continues on its configured events.
+GitHub may delay scheduled starts. No deployment secrets, model calls or Telegram
 sends are needed.
+
+Configure GitHub Actions email notifications to **Only notify for failed workflows**
+to receive failure emails.
 
 ## Policy
 
