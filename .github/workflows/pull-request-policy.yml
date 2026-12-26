@@ -1,0 +1,52 @@
+name: Pull request policy
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Pull request number
+        type: string
+        required: true
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: write
+concurrency:
+  group: pr-policy-${{ github.event.pull_request.number || inputs.pull_request }}
+  cancel-in-progress: false
+jobs:
+  provenance:
+    name: Contribution provenance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Apply the repository's provenance policy
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          number=$(jq -er '.pull_request.number // .inputs.pull_request' "$GITHUB_EVENT_PATH")
+          [[ "$number" =~ ^[1-9][0-9]*$ ]]
+          endpoint="repos/$GITHUB_REPOSITORY"
+          pr=$(gh api "$endpoint/pulls/$number")
+
+          if ! jq -e 'any(.labels[]; .name == "ai-generated")' <<<"$pr" >/dev/null; then
+            if ! jq -e '(.body // "") | test("(?im)^AI disclosure:[ \\t]*[^ \\t\\r\\n]")' <<<"$pr" >/dev/null; then
+              echo "No automated contribution was declared."
+              exit 0
+            fi
+            gh api --method POST "$endpoint/issues/$number/labels" -f 'labels[]=ai-generated' --silent
+            pr=$(gh api "$endpoint/pulls/$number")
+          fi
+
+          sha=$(jq -er '.head.sha' <<<"$pr")
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
+          jq -e 'any(.labels[]; .name == "ai-generated")' <<<"$pr" >/dev/null
+          gh api --method POST "$endpoint/statuses/$sha" \
+            -f state=success \
+            -f context=pr-policy/ai-disclosure \
+            -f description='AI provenance label present' \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --silent

@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 import yaml
 from yaml.constructor import ConstructorError
-from yaml.nodes import MappingNode
+from yaml.nodes import MappingNode, Node, SequenceNode
 from yaml.resolver import BaseResolver
 
 
@@ -39,6 +39,18 @@ UniqueKeySafeLoader.add_constructor(
     BaseResolver.DEFAULT_MAPPING_TAG,
     _construct_unique_mapping,
 )
+
+
+def _construct_compose_tag(loader: UniqueKeySafeLoader, node: Node):
+    if isinstance(node, MappingNode):
+        return _construct_unique_mapping(loader, node)
+    if isinstance(node, SequenceNode):
+        return loader.construct_sequence(node)
+    return loader.construct_scalar(node)
+
+
+for tag in ("!override", "!reset"):
+    UniqueKeySafeLoader.add_constructor(tag, _construct_compose_tag)
 
 
 @pytest.mark.parametrize(

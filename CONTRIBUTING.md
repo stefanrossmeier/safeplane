@@ -115,3 +115,5 @@ Do not report sensitive vulnerabilities in a public issue. Follow the process in
 ## License
 
 By contributing, you agree that your contributions will be licensed under the Apache License 2.0 included in this repository.
+
+See the [pull request policy](.github/PULL_REQUEST_POLICY.md) for contribution disclosures.
