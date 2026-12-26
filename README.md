@@ -44,6 +44,10 @@ Planned and deferred work is tracked in [Backlog](docs/BACKLOG.md).
 
 ## Project-owned LLM Gateway
 
+Verify the manifest and platform image referenced by the
+[gateway release pin](deploy/llm-gateway-release.json). Deploy the verified
+image by its immutable identity for the project gateway and egress service.
+
 For an isolated LLM Gateway instance, add `docker-compose.llm-gateway.yml`
 after the real-mode overrides and set `SAFEPLANE_LLM_GATEWAY_TOKEN_FILE` to
 the private bearer file. The override connects the model service to the
