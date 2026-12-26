@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -9,6 +10,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Literal
+from uuid import uuid4
 
 import yaml
 from fastapi import FastAPI, HTTPException
@@ -36,6 +38,7 @@ class ChatRequest(BaseModel):
 
 
 class DecisionRequest(BaseModel):
+    request_id: str | None = None
     model: str = "typesafe/jev-1.13"
     state: dict[str, Any]
     questions: dict[str, Any]
@@ -98,6 +101,63 @@ def openrouter_api_key() -> str | None:
     )
 
     return read_secret_file(secret_file) or os.environ.get("OPENROUTER_API_KEY")
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *_args, **_kwargs):
+        return None
+
+
+def gateway_request(
+    path: str, *, payload: dict[str, Any] | None = None, timeout: int = 5
+) -> dict[str, Any]:
+    url = os.environ["LLM_GATEWAY_URL"].rstrip("/")
+    token = read_secret_file(Path(os.environ["LLM_GATEWAY_TOKEN_FILE"]))
+    if not token:
+        raise RuntimeError("LLM Gateway bearer unavailable")
+    request = urllib.request.Request(
+        url + path,
+        data=json.dumps(payload).encode() if payload is not None else None,
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+    )
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+    try:
+        with opener.open(request, timeout=timeout) as response:
+            result = json.load(response)
+    except urllib.error.HTTPError as error:
+        raise RuntimeError(f"LLM Gateway returned HTTP {error.code}") from None
+    except (OSError, ValueError):
+        raise RuntimeError("LLM Gateway unavailable") from None
+    if not isinstance(result, dict):
+        raise RuntimeError("LLM Gateway returned an invalid response")
+    return result
+
+
+def gateway_completion(
+    request: ChatRequest, configured_model: str,
+) -> tuple[ChatResponse, str, dict[str, Any]]:
+    payload = request.model_dump(mode="json")
+    payload["run_id"] = request.session_id
+    fingerprint = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+    payload["request_id"] = "chat-" + fingerprint
+    result = gateway_request("/chat", payload=payload, timeout=request.timeout_seconds + 5)
+    response = ChatResponse.model_validate(result)
+    response.model.mode = "real"
+    response.model.configured_model = configured_model
+    artifact = write_raw_model_response_artifact(
+        session_id=request.session_id,
+        turn=request.turn,
+        response=result,
+        stage_id=request.stage_id,
+    )
+    usage = response.usage or {}
+    metadata = response.model.model_dump(
+        include={"configured_model", "actual_model", "actual_provider", "generation_id"}
+    )
+    metadata["finish_reason"] = response.finish_reason
+    for field in ("prompt_tokens", "completion_tokens", "total_tokens", "cost"):
+        metadata[field] = usage.get(field)
+    return response, artifact, metadata
 
 
 def trace_dir(session_id: str, turn: int) -> Path:
@@ -414,6 +474,8 @@ def real_completion(
     profile: dict[str, Any],
     configured_model: str,
 ) -> tuple[ChatResponse, str, dict[str, Any]]:
+    if os.environ.get("LLM_GATEWAY_URL"):
+        return gateway_completion(request, configured_model)
     api_key = openrouter_api_key()
 
     if not api_key:
@@ -552,6 +614,15 @@ def fake_decision(request: DecisionRequest) -> DecisionResponse:
 
 
 def real_decision(request: DecisionRequest) -> DecisionResponse:
+    if os.environ.get("LLM_GATEWAY_URL"):
+        if request.model != "typesafe/jev-1.13":
+            raise RuntimeError("Decision model has no reviewed gateway alias")
+        request_id = request.request_id or uuid4().hex
+        payload = request.model_dump(mode="json")
+        payload.update(model="jev-1-13", request_id=request_id, run_id=request_id)
+        return DecisionResponse.model_validate(
+            gateway_request("/decisions", payload=payload, timeout=request.timeout_seconds + 5)
+        )
     api_key = openrouter_api_key()
     if not api_key:
         raise RuntimeError(
@@ -624,6 +695,12 @@ def decisions(request: DecisionRequest) -> DecisionResponse:
 
 @app.get("/health")
 def health() -> dict[str, str]:
+    if os.environ.get("LLM_GATEWAY_URL"):
+        try:
+            if gateway_request("/ready").get("status") != "ready":
+                raise RuntimeError("LLM Gateway not ready")
+        except RuntimeError as error:
+            raise HTTPException(status_code=503, detail=str(error)) from None
     return {
         "status": "ok",
         "service": "model-gateway",

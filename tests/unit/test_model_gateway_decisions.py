@@ -86,3 +86,20 @@ def test_real_decision_forwards_provider_neutral_contract(monkeypatch) -> None:
     assert captured["payload"]["model"] == "typesafe/jev-1.13"
     assert set(captured["payload"]) == {"model", "state", "questions"}
     assert result.answers["route"]["choice"] == "chat"
+
+
+def test_real_decision_uses_the_configured_isolated_gateway(monkeypatch) -> None:
+    from model_gateway import main as module
+
+    monkeypatch.setenv("LLM_GATEWAY_URL", "http://isolated-gateway:8080")
+
+    def exchange(path, *, payload, timeout):
+        assert path == "/decisions"
+        assert payload["model"] == "jev-1-13"
+        assert payload["request_id"] == payload["run_id"] == "route-1"
+        assert timeout == 35
+        return {"model": "typesafe/jev-1.13", "answers": {}}
+
+    monkeypatch.setattr(module, "gateway_request", exchange)
+    response = real_decision(request("Explain indexes").model_copy(update={"request_id": "route-1"}))
+    assert response.model == "typesafe/jev-1.13"
