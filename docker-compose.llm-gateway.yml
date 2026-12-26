@@ -1,0 +1,16 @@
+services:
+  model-gateway:
+    environment:
+      LLM_GATEWAY_URL: http://safeplane-llm-gateway:8080
+      LLM_GATEWAY_TOKEN_FILE: /run/llm-gateway/token
+    volumes:
+      - ${SAFEPLANE_LLM_GATEWAY_TOKEN_FILE:?set the private gateway bearer path}:/run/llm-gateway/token:ro
+    networks: !override
+      - harness-model
+      - project-llm
+    secrets: !reset []
+
+networks:
+  project-llm:
+    external: true
+    name: safeplane-llm_client

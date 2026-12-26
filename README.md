@@ -42,6 +42,18 @@ flowchart LR
 
 Planned and deferred work is tracked in [Backlog](docs/BACKLOG.md).
 
+## Project-owned LLM Gateway
+
+For an isolated LLM Gateway instance, add `docker-compose.llm-gateway.yml`
+after the real-mode overrides and set `SAFEPLANE_LLM_GATEWAY_TOKEN_FILE` to
+the private bearer file. The override connects the model service to the
+gateway's internal client network. Configure that
+instance's Safeplane workflow/profile aliases and a `jev-1-13` Decisions
+alias for `typesafe/jev-1.13`. Give the model service only the project
+bearer. Keep the provider key, budget configuration and ledger in the
+LLM Gateway deployment. A configured gateway must be reachable and ready
+for the model service's health check to pass.
+
 ## Architecture highlights
 
 - **Explicit thin connectors, explicit workflows.** Networked CLI commands run in
