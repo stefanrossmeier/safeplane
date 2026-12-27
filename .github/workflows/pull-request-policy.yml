@@ -21,32 +21,96 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Apply the repository's provenance policy
-        shell: bash
+      - name: Check AI disclosure and apply the label
         env:
           GH_TOKEN: ${{ github.token }}
+        # Run the trusted base workflow and read PR metadata through the API.
+        # Never check out the PR or execute any of its content.
         run: |
-          set -Eeuo pipefail
-          number=$(jq -er '.pull_request.number // .inputs.pull_request' "$GITHUB_EVENT_PATH")
-          [[ "$number" =~ ^[1-9][0-9]*$ ]]
-          endpoint="repos/$GITHUB_REPOSITORY"
-          pr=$(gh api "$endpoint/pulls/$number")
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
 
-          if ! jq -e 'any(.labels[]; .name == "ai-generated")' <<<"$pr" >/dev/null; then
-            if ! jq -e '(.body // "") | test("(?im)^AI disclosure:[ \\t]*[^ \\t\\r\\n]")' <<<"$pr" >/dev/null; then
-              echo "No automated contribution was declared."
-              exit 0
-            fi
-            gh api --method POST "$endpoint/issues/$number/labels" -f 'labels[]=ai-generated' --silent
-            pr=$(gh api "$endpoint/pulls/$number")
-          fi
+          LABEL = "ai-generated"
+          AI_BRANCH = re.compile(r"^(agenter|claude|codex|conrad|copilot|cursor|gemini)/", re.I)
+          AI_ACCOUNT = re.compile(r"^(agenter|claude|codex|conrad|copilot|cursor|gemini-code-assist)(\[bot\])?$", re.I)
+          AI_COAUTHOR = re.compile(
+              r"^Co-authored-by:[ \t]*(?:OpenAI Codex|Codex|Claude(?: Code)?|"
+              r"GitHub Copilot|Cursor|Gemini(?: Code Assist)?)[ \t]*<[^>\n]+>[ \t]*$",
+              re.I | re.M,
+          )
 
-          sha=$(jq -er '.head.sha' <<<"$pr")
-          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
-          jq -e 'any(.labels[]; .name == "ai-generated")' <<<"$pr" >/dev/null
-          gh api --method POST "$endpoint/statuses/$sha" \
-            -f state=success \
-            -f context=pr-policy/ai-disclosure \
-            -f description='AI provenance label present' \
-            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            --silent
+          def github(path, *args):
+              return subprocess.check_output(
+                  ["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}", *args],
+                  text=True,
+              )
+
+          def ai_commits(number):
+              pages = json.loads(github(f"pulls/{number}/commits?per_page=100", "--paginate", "--slurp"))
+              return any(
+                  AI_ACCOUNT.fullmatch((commit.get("author") or {}).get("login", ""))
+                  or AI_COAUTHOR.search(commit["commit"]["message"])
+                  for page in pages
+                  for commit in page
+              )
+
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event_file:
+              event = json.load(event_file)
+          number = str(event["pull_request"]["number"] if "pull_request" in event else event["inputs"]["pull_request"])
+          if not re.fullmatch(r"[1-9][0-9]*", number):
+              raise SystemExit("Expected a pull request number.")
+
+          pr = json.loads(github(f"pulls/{number}"))
+          head = pr["head"]["sha"]
+          if not re.fullmatch(r"[0-9a-f]{40}", head):
+              raise SystemExit("Expected a pull request commit SHA.")
+
+          body = re.sub(r"<!--.*?-->", "", pr.get("body") or "", flags=re.S)
+          declarations = [
+              value.strip()
+              for value in re.findall(r"^AI disclosure:[ \t]*([^\r\n]*)", body, re.I | re.M)
+          ]
+          declaration = declarations[0] if len(declarations) == 1 else ""
+          human_only = declaration.casefold().rstrip(".") == "human-only"
+          declared_ai = bool(declaration) and not human_only and declaration.casefold().rstrip(".") not in {
+              "none", "n/a", "na", "no", "tbd", "todo", "human only",
+          }
+          labeled = any(label["name"] == LABEL for label in pr["labels"])
+          ai_evidence = (
+              labeled
+              or declared_ai
+              or AI_BRANCH.match(pr["head"]["ref"])
+              or AI_ACCOUNT.fullmatch(pr["user"]["login"])
+              or ai_commits(number)
+          )
+          if ai_evidence and not labeled:
+              github(f"issues/{number}/labels", "--method", "POST", "-f", f"labels[]={LABEL}", "--silent")
+
+          if declared_ai:
+              success = True
+              message = "AI disclosure and ai-generated label present"
+          elif human_only and not ai_evidence:
+              success = True
+              message = "Human-only contribution declared"
+          elif ai_evidence:
+              success = False
+              message = "Describe the AI contribution on one AI disclosure: line"
+          else:
+              success = False
+              message = "Add AI disclosure: Human-only or describe the AI contribution"
+
+          run_url = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+          github(
+              f"statuses/{head}", "--method", "POST",
+              "-f", f"state={'success' if success else 'failure'}",
+              "-f", "context=pr-policy/ai-disclosure",
+              "-f", f"description={message}",
+              "-f", f"target_url={run_url}", "--silent",
+          )
+          if not success:
+              raise SystemExit(message)
+          print(message)
+          PY
